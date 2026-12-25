@@ -1,0 +1,1036 @@
+/* ==========================================================================
+   Campus Lost & Found — interface theme
+   --------------------------------------------------------------------------
+   Layered on top of Bootstrap 5.3. Most of the work is done by overriding
+   Bootstrap's own CSS custom properties, so standard components (.btn, .card,
+   .alert, .badge, .form-control) pick up the theme without extra markup.
+
+   BIDIRECTIONAL: the application ships in English (left to right) and Arabic
+   (right to left). Everything directional below uses CSS *logical* properties
+   - margin-inline-start, border-inline-start, inset-inline-start, text-align:
+   end - so a single stylesheet serves both. Never introduce `left`/`right`
+   here; it will be correct in one language and wrong in the other.
+   Bootstrap itself is swapped between bootstrap.min.css and
+   bootstrap.rtl.min.css by src/views/layout.php.
+
+   ACCESSIBILITY: every text colour below was measured against its background.
+   The lowest text pair is 4.98:1 and the interactive border is 3.10:1, so all
+   of them meet WCAG 2.1 AA. If you change a colour, re-measure it.
+   ========================================================================== */
+
+:root {
+  /* ---- brand palette ---------------------------------------------------- */
+  --clf-primary:        #0F4C81;   /* 8.86:1 on white */
+  --clf-primary-dark:   #0B3A63;   /* 11.67:1 on white */
+  --clf-primary-darker: #082B4A;
+  --clf-primary-soft:   #E8F0F8;
+  --clf-accent:         #117B7B;   /* 5.07:1 on white */
+  --clf-accent-soft:    #E3F2F2;
+
+  /* ---- semantic ---------------------------------------------------------- */
+  --clf-lost:           #B4540A;   /* burnt orange, deliberately not red:   */
+  --clf-lost-soft:      #FDF0E6;   /* "Lost" is a state, not an error       */
+  --clf-found:          #137A4B;
+  --clf-found-soft:     #E6F4EC;
+  --clf-danger:         #B42318;
+  --clf-warning:        #B54708;
+  --clf-success:        #067647;
+  --clf-info:           #175CD3;
+
+  /* ---- surfaces and text -------------------------------------------------- */
+  --clf-page:           #F5F7FA;
+  --clf-surface:        #FFFFFF;
+  --clf-subtle:         #EEF2F7;
+  --clf-border:         #DDE3EC;
+  --clf-border-strong:  #8793A8;   /* 3.10:1 - used for form controls */
+  --clf-text:           #111827;
+  --clf-muted:          #4B5563;
+
+  /* ---- elevation and shape ------------------------------------------------ */
+  --clf-radius:         .625rem;
+  --clf-radius-lg:      .875rem;
+  --clf-shadow-sm:      0 1px 2px rgba(16, 24, 40, .05);
+  --clf-shadow:         0 1px 3px rgba(16, 24, 40, .08), 0 1px 2px rgba(16, 24, 40, .04);
+  --clf-shadow-md:      0 4px 8px -2px rgba(16, 24, 40, .10), 0 2px 4px -2px rgba(16, 24, 40, .06);
+  --clf-shadow-lg:      0 12px 16px -4px rgba(16, 24, 40, .08), 0 4px 6px -2px rgba(16, 24, 40, .03);
+
+  /* ---- type --------------------------------------------------------------- */
+  --clf-font-latin: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+                    "Helvetica Neue", Arial, sans-serif;
+  /* Arabic first in the stack so Arabic glyphs are never synthesised from a
+     Latin face, which is what makes Arabic text look broken on Windows. */
+  --clf-font-arabic: "Noto Sans Arabic", "Noto Naskh Arabic", "Segoe UI",
+                     "Dubai", "Tahoma", "Geeza Pro", "Arial", sans-serif;
+
+  /* ---- Bootstrap overrides ------------------------------------------------ */
+  --bs-primary:         var(--clf-primary);
+  --bs-primary-rgb:     15, 76, 129;
+  --bs-link-color:      var(--clf-primary);
+  --bs-link-color-rgb:  15, 76, 129;
+  --bs-link-hover-color: var(--clf-primary-dark);
+  --bs-body-bg:         var(--clf-page);
+  --bs-body-color:      var(--clf-text);
+  --bs-secondary-color: var(--clf-muted);
+  --bs-border-color:    var(--clf-border);
+  --bs-border-radius:   var(--clf-radius);
+  --bs-border-radius-sm: .4rem;
+  --bs-border-radius-lg: var(--clf-radius-lg);
+  --bs-body-font-family: var(--clf-font-latin);
+  --bs-body-font-size:  1rem;
+  --bs-body-line-height: 1.6;
+  --bs-emphasis-color:  var(--clf-text);
+}
+
+/* Arabic switches the whole type stack. The attribute is set on <html> by the
+   layout, so this also applies to anything injected later. */
+html[lang="ar"] {
+  --clf-font-latin: var(--clf-font-arabic);
+  --bs-body-font-family: var(--clf-font-arabic);
+  --bs-body-line-height: 1.85;     /* Arabic needs more leading to breathe */
+}
+
+/* ==========================================================================
+   Base
+   ========================================================================== */
+
+body {
+  background-color: var(--clf-page);
+  color: var(--clf-text);
+  font-family: var(--bs-body-font-family);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6 {
+  font-weight: 650;
+  letter-spacing: -0.011em;
+  color: var(--clf-text);
+}
+html[lang="ar"] h1, html[lang="ar"] h2, html[lang="ar"] h3,
+html[lang="ar"] h4, html[lang="ar"] h5, html[lang="ar"] h6,
+html[lang="ar"] .h1, html[lang="ar"] .h2, html[lang="ar"] .h3,
+html[lang="ar"] .h4, html[lang="ar"] .h5, html[lang="ar"] .h6 {
+  letter-spacing: 0;              /* negative tracking damages Arabic joins */
+  font-weight: 700;
+}
+
+/* A single, consistent focus ring everywhere, instead of Bootstrap's mix. */
+:focus-visible,
+.btn:focus-visible,
+.form-control:focus-visible,
+.form-select:focus-visible,
+.nav-link:focus-visible,
+.page-link:focus-visible {
+  outline: 3px solid rgba(15, 76, 129, .45);
+  outline-offset: 2px;
+  box-shadow: none;
+}
+
+/* Keyboard users get a visible way into the page. */
+.skip-link {
+  position: absolute;
+  inset-inline-start: .75rem;
+  inset-block-start: -3rem;
+  z-index: 1080;
+  padding: .6rem 1rem;
+  background: var(--clf-surface);
+  color: var(--clf-primary);
+  font-weight: 600;
+  border-radius: var(--bs-border-radius-sm);
+  box-shadow: var(--clf-shadow-md);
+  transition: inset-block-start .15s ease;
+}
+.skip-link:focus { inset-block-start: .75rem; }
+
+/* ==========================================================================
+   Navigation bar
+   ========================================================================== */
+
+.clf-navbar {
+  background: linear-gradient(100deg, var(--clf-primary-darker), var(--clf-primary));
+  box-shadow: var(--clf-shadow-md);
+}
+.clf-navbar .navbar-brand {
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  color: #fff;
+}
+.clf-navbar .navbar-brand:hover { color: #fff; }
+/* The brand mark is an inline SVG rather than an emoji: an emoji renders as an
+   empty box wherever no emoji font is installed, which includes many Windows
+   lab machines and every headless browser. */
+.clf-brand-mark {
+  width: 1.6rem;
+  height: 1.6rem;
+  flex: 0 0 auto;
+  color: #8FD3E8;
+}
+.clf-navbar .nav-link {
+  color: rgba(255, 255, 255, .82);
+  font-weight: 500;
+  border-radius: var(--bs-border-radius-sm);
+  padding-inline: .6rem;
+  transition: background-color .15s ease, color .15s ease;
+}
+.clf-navbar .nav-link:hover,
+.clf-navbar .nav-link:focus { color: #fff; background: rgba(255, 255, 255, .12); }
+.clf-navbar .nav-link.active { color: #fff; background: rgba(255, 255, 255, .18); }
+.clf-navbar .nav-link.clf-admin-link { color: #FFD79A; }
+.clf-navbar .nav-link.clf-admin-link:hover { color: #FFE9C7; }
+.clf-navbar .navbar-toggler { border-color: rgba(255, 255, 255, .35); }
+.clf-user-chip {
+  color: rgba(255, 255, 255, .85);
+  font-size: .875rem;
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  padding-inline: .5rem;
+  min-width: 0;
+}
+/* A long name must not crowd the navigation. Arabic labels are noticeably longer than
+   their English equivalents, so the bar runs out of room in Arabic first; the name is
+   therefore truncated rather than allowed to push the other items around. The bar may
+   still wrap to a second line if it genuinely needs to — wrapping is graceful, whereas
+   forcing one line produced a horizontally scrolling page on the admin screens. */
+.clf-user-chip > span:first-child {
+  display: inline-block;
+  max-width: 9rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  vertical-align: bottom;
+}
+@media (min-width: 1400px) {
+  .clf-user-chip > span:first-child { max-width: 15rem; }
+}
+
+/* Language switcher ------------------------------------------------------- */
+.clf-lang {
+  display: inline-flex;
+  border: 1px solid rgba(255, 255, 255, .35);
+  border-radius: 999px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, .08);
+}
+.clf-lang a {
+  padding: .22rem .72rem;
+  font-size: .8125rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, .82);
+  text-decoration: none;
+  line-height: 1.5;
+  transition: background-color .15s ease, color .15s ease;
+}
+.clf-lang a:hover { background: rgba(255, 255, 255, .16); color: #fff; }
+.clf-lang a[aria-current="true"] { background: #fff; color: var(--clf-primary-dark); }
+
+/* ==========================================================================
+   Buttons
+   ========================================================================== */
+
+.btn {
+  --bs-btn-font-weight: 600;
+  --bs-btn-padding-y: .5rem;
+  --bs-btn-padding-x: 1rem;
+  border-radius: var(--bs-border-radius-sm);
+  transition: background-color .15s ease, border-color .15s ease,
+              box-shadow .15s ease, transform .08s ease;
+}
+.btn:active { transform: translateY(1px); }
+.btn-sm { --bs-btn-padding-y: .3rem; --bs-btn-padding-x: .7rem; }
+.btn-lg { --bs-btn-padding-y: .7rem; --bs-btn-padding-x: 1.5rem; font-size: 1.0625rem; }
+
+.btn-primary {
+  --bs-btn-bg: var(--clf-primary);
+  --bs-btn-border-color: var(--clf-primary);
+  --bs-btn-hover-bg: var(--clf-primary-dark);
+  --bs-btn-hover-border-color: var(--clf-primary-dark);
+  --bs-btn-active-bg: var(--clf-primary-darker);
+  --bs-btn-active-border-color: var(--clf-primary-darker);
+  --bs-btn-disabled-bg: #8FA6BD;
+  --bs-btn-disabled-border-color: #8FA6BD;
+  box-shadow: var(--clf-shadow-sm);
+}
+.btn-outline-primary {
+  --bs-btn-color: var(--clf-primary);
+  --bs-btn-border-color: var(--clf-border-strong);
+  --bs-btn-hover-bg: var(--clf-primary-soft);
+  --bs-btn-hover-border-color: var(--clf-primary);
+  --bs-btn-hover-color: var(--clf-primary-dark);
+  --bs-btn-active-bg: var(--clf-primary-soft);
+  --bs-btn-active-color: var(--clf-primary-darker);
+  --bs-btn-active-border-color: var(--clf-primary);
+}
+.btn-success {
+  --bs-btn-bg: var(--clf-success);
+  --bs-btn-border-color: var(--clf-success);
+  --bs-btn-hover-bg: #055C37;
+  --bs-btn-hover-border-color: #055C37;
+  --bs-btn-active-bg: #044A2C;
+  box-shadow: var(--clf-shadow-sm);
+}
+.btn-danger {
+  --bs-btn-bg: var(--clf-danger);
+  --bs-btn-border-color: var(--clf-danger);
+  --bs-btn-hover-bg: #93190F;
+  --bs-btn-hover-border-color: #93190F;
+}
+.btn-outline-danger {
+  --bs-btn-color: var(--clf-danger);
+  --bs-btn-border-color: #D8A39E;
+  --bs-btn-hover-bg: #FDF2F1;
+  --bs-btn-hover-color: #93190F;
+  --bs-btn-hover-border-color: var(--clf-danger);
+}
+.btn-outline-success {
+  --bs-btn-color: var(--clf-success);
+  --bs-btn-border-color: #9FC9B4;
+  --bs-btn-hover-bg: var(--clf-found-soft);
+  --bs-btn-hover-color: #044A2C;
+  --bs-btn-hover-border-color: var(--clf-success);
+}
+.btn-outline-secondary {
+  --bs-btn-color: var(--clf-muted);
+  --bs-btn-border-color: var(--clf-border-strong);
+  --bs-btn-hover-bg: var(--clf-subtle);
+  --bs-btn-hover-color: var(--clf-text);
+  --bs-btn-hover-border-color: var(--clf-muted);
+}
+.btn-outline-light { --bs-btn-border-color: rgba(255, 255, 255, .45); }
+
+/* ==========================================================================
+   Cards and panels
+   ========================================================================== */
+
+.card {
+  --bs-card-bg: var(--clf-surface);
+  --bs-card-border-color: var(--clf-border);
+  --bs-card-border-radius: var(--clf-radius-lg);
+  --bs-card-inner-border-radius: calc(var(--clf-radius-lg) - 1px);
+  box-shadow: var(--clf-shadow);
+}
+.card-title { font-weight: 650; }
+
+/* A report card in the search results. */
+.report-card {
+  transition: box-shadow .18s ease, transform .18s ease, border-color .18s ease;
+  height: 100%;
+}
+.report-card:hover {
+  box-shadow: var(--clf-shadow-lg);
+  transform: translateY(-2px);
+  border-color: #C2D2E3;
+}
+a:hover > .report-card { border-color: var(--clf-primary); }
+
+/* Counter tiles on the dashboards. */
+.clf-stat {
+  background: var(--clf-surface);
+  border: 1px solid var(--clf-border);
+  border-radius: var(--clf-radius-lg);
+  box-shadow: var(--clf-shadow);
+  padding: 1.1rem .75rem;
+  text-align: center;
+  height: 100%;
+  transition: box-shadow .18s ease, transform .18s ease;
+}
+a.clf-stat-link { text-decoration: none; display: block; height: 100%; }
+a.clf-stat-link:hover .clf-stat { box-shadow: var(--clf-shadow-lg); transform: translateY(-2px); }
+.clf-stat-value {
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--clf-primary);
+  font-variant-numeric: tabular-nums;
+}
+.clf-stat-label { color: var(--clf-muted); font-size: .875rem; }
+
+/* Hero panel on the public landing page. */
+.clf-hero {
+  background:
+    radial-gradient(1200px 400px at 50% -140px, rgba(17, 123, 123, .16), transparent 70%),
+    linear-gradient(170deg, #FFFFFF, #F1F5FA);
+  border: 1px solid var(--clf-border);
+  border-radius: 1.25rem;
+  box-shadow: var(--clf-shadow-md);
+}
+
+/* The protected-clue box on the report form and the claim panel. */
+.clue-box {
+  background: #FFFBEB;
+  border: 1px solid #FCDFA6;
+  border-radius: var(--clf-radius);
+}
+.protected-note {
+  font-size: .875rem;
+  color: var(--clf-warning);
+  background: #FFFBEB;
+  border: 1px solid #FCDFA6;
+  border-radius: var(--bs-border-radius-sm);
+  padding: .5rem .75rem;
+  display: inline-block;
+}
+
+/* Empty states. */
+.clf-empty {
+  background: var(--clf-surface);
+  border: 1px dashed #C9D4E2;
+  border-radius: var(--clf-radius-lg);
+  padding: 2.75rem 1.25rem;
+  text-align: center;
+  color: var(--clf-muted);
+}
+
+/* ==========================================================================
+   Badges
+   ========================================================================== */
+
+.badge {
+  font-weight: 600;
+  letter-spacing: .01em;
+  padding: .36em .7em;
+  border-radius: 999px;
+}
+/* Lost and Found never rely on colour alone - each badge carries its word. */
+.badge-lost  { background: var(--clf-lost);  color: #fff; }
+.badge-found { background: var(--clf-found); color: #fff; }
+
+.clf-chip {
+  display: inline-block;
+  padding: .3em .7em;
+  border-radius: 999px;
+  font-size: .8125rem;
+  font-weight: 600;
+  border: 1px solid transparent;
+}
+.clf-chip-neutral { background: var(--clf-subtle);      color: var(--clf-muted);   border-color: var(--clf-border); }
+.clf-chip-info    { background: var(--clf-primary-soft);color: var(--clf-primary-dark); border-color: #BBD3E8; }
+.clf-chip-success { background: var(--clf-found-soft);  color: var(--clf-success); border-color: #A8D2BC; }
+.clf-chip-warning { background: #FFFBEB;                color: var(--clf-warning); border-color: #FCDFA6; }
+.clf-chip-danger  { background: #FDF2F1;                color: var(--clf-danger);  border-color: #E8B9B4; }
+
+/* ==========================================================================
+   Forms
+   ========================================================================== */
+
+.form-label { font-weight: 600; color: var(--clf-text); margin-bottom: .35rem; }
+.form-control, .form-select {
+  border-color: var(--clf-border-strong);
+  border-radius: var(--bs-border-radius-sm);
+  padding: .55rem .8rem;
+  background-color: var(--clf-surface);
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+.form-control:focus, .form-select:focus {
+  border-color: var(--clf-primary);
+  box-shadow: 0 0 0 .2rem rgba(15, 76, 129, .16);
+}
+.form-control::placeholder { color: #8793A8; }
+.form-text { color: var(--clf-muted); font-size: .8125rem; }
+fieldset legend.form-label { font-size: 1rem; }
+.form-check-input:checked { background-color: var(--clf-primary); border-color: var(--clf-primary); }
+
+/* ==========================================================================
+   Alerts — accent bar on the inline START edge, so it flips with the language
+   ========================================================================== */
+
+.alert {
+  border: 1px solid transparent;
+  border-inline-start-width: 4px;
+  border-radius: var(--bs-border-radius-sm);
+  box-shadow: var(--clf-shadow-sm);
+}
+.alert-success   { background: var(--clf-found-soft);   border-color: #A8D2BC; border-inline-start-color: var(--clf-success); color: #054F31; }
+.alert-danger    { background: #FDF2F1;                 border-color: #E8B9B4; border-inline-start-color: var(--clf-danger);  color: #7F160E; }
+.alert-warning   { background: #FFFBEB;                 border-color: #FCDFA6; border-inline-start-color: var(--clf-warning); color: #7A3006; }
+.alert-info      { background: var(--clf-primary-soft); border-color: #BBD3E8; border-inline-start-color: var(--clf-info);    color: #0C3D69; }
+.alert-secondary { background: var(--clf-subtle);       border-color: var(--clf-border); border-inline-start-color: var(--clf-muted); color: #374151; }
+
+/* ==========================================================================
+   Tables
+   ========================================================================== */
+
+.table {
+  --bs-table-border-color: var(--clf-border);
+  background: var(--clf-surface);
+  margin-bottom: 0;
+}
+.table > thead > tr > th {
+  background: var(--clf-subtle);
+  color: var(--clf-muted);
+  font-weight: 650;
+  font-size: .8125rem;
+  letter-spacing: .02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--clf-border);
+}
+html[lang="ar"] .table > thead > tr > th { text-transform: none; letter-spacing: 0; }
+.table > tbody > tr:hover > * { background-color: #F8FAFC; }
+.table-responsive {
+  border: 1px solid var(--clf-border);
+  border-radius: var(--clf-radius-lg);
+  box-shadow: var(--clf-shadow);
+  background: var(--clf-surface);
+}
+.table-responsive > .table { border-radius: inherit; overflow: hidden; }
+
+/* ==========================================================================
+   Private chat
+   ========================================================================== */
+
+.chat-log {
+  height: 340px;
+  overflow-y: auto;
+  background: var(--clf-surface);
+  border: 1px solid var(--clf-border);
+  border-radius: var(--clf-radius-lg);
+  padding: 1rem;
+  box-shadow: inset 0 1px 2px rgba(16, 24, 40, .04);
+}
+.chat-msg { margin-bottom: .85rem; max-width: 82%; }
+/* The author's own messages sit on the inline END edge, which is the right in
+   English and the left in Arabic. */
+.chat-msg.msg-me { margin-inline-start: auto; text-align: end; }
+.chat-sender { font-size: .75rem; font-weight: 650; color: var(--clf-muted); margin-bottom: .15rem; }
+.bubble {
+  display: inline-block;
+  padding: .55rem .85rem;
+  border-radius: 1rem;
+  background: var(--clf-subtle);
+  color: var(--clf-text);
+  border: 1px solid var(--clf-border);
+  text-align: start;
+}
+.msg-me .bubble {
+  background: var(--clf-primary);
+  color: #fff;
+  border-color: var(--clf-primary);
+}
+.chat-time { font-size: .7rem; color: var(--clf-muted); margin-top: .15rem; }
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+
+.clf-footer {
+  color: var(--clf-muted);
+  font-size: .875rem;
+  border-top: 1px solid var(--clf-border);
+}
+
+/* ==========================================================================
+   Motion and print
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .001ms !important;
+    transition-duration: .001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .report-card:hover, a.clf-stat-link:hover .clf-stat { transform: none; }
+}
+
+@media print {
+  .clf-navbar, .clf-footer, .btn, .skip-link, .alert-dismissible .btn-close { display: none !important; }
+  body { background: #fff; }
+  .card, .table-responsive { box-shadow: none; border-color: #999; }
+}
+
+/* ============================================================================
+   Interactive responses, attachments and the richer chat (FR-29 … FR-34).
+   Written in CSS LOGICAL PROPERTIES only, like the rest of this file, so one
+   stylesheet serves both the left-to-right and the right-to-left interface.
+   ========================================================================= */
+
+/* The response form is a native <details> element rather than a modal: a form that
+   cannot be opened without JavaScript is worse than one that is less fashionable, and
+   this is the only route by which a student can say "I found your wallet". */
+.clf-respond > summary {
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+}
+.clf-respond > summary::-webkit-details-marker { display: none; }
+.clf-respond > summary::after {
+  content: "▾";
+  margin-inline-start: auto;
+  transition: transform .15s ease;
+}
+.clf-respond[open] > summary::after { transform: rotate(180deg); }
+.clf-respond > summary:hover { background: var(--clf-surface-2, rgba(0, 0, 0, .03)); }
+.clf-respond > summary:focus-visible {
+  outline: 2px solid var(--bs-primary);
+  outline-offset: -2px;
+}
+
+/* A small inline disclosure, used for "report suspicious" so the form is out of the way
+   until it is wanted. */
+.clf-link-sm {
+  cursor: pointer;
+  font-size: .8rem;
+  text-decoration: underline;
+  list-style: none;
+}
+.clf-link-sm::-webkit-details-marker { display: none; }
+
+/* Previews and attachments. max-inline-size rather than max-width so the constraint
+   follows the writing direction. */
+.clf-preview-img,
+.clf-att-thumb {
+  max-inline-size: 220px;
+  max-block-size: 220px;
+  object-fit: cover;
+}
+.clf-chat-img {
+  max-inline-size: 260px;
+  max-block-size: 260px;
+  object-fit: cover;
+}
+.chat-image { line-height: 0; }
+
+/* The response counter on a card, and the placeholder that stands in for an image the
+   viewer is not allowed to see. */
+.clf-resp-badge {
+  font-size: .75rem;
+  font-weight: 600;
+}
+.clf-img-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: .25rem;
+  min-block-size: 120px;
+  border: 1px dashed var(--bs-border-color);
+  border-radius: var(--bs-border-radius);
+  background: var(--clf-surface-2, rgba(0, 0, 0, .02));
+  color: var(--bs-secondary-color);
+  text-align: center;
+  padding: .75rem;
+}
+.clf-card-media {
+  block-size: 150px;
+  object-fit: cover;
+  inline-size: 100%;
+  border-start-start-radius: var(--bs-border-radius);
+  border-start-end-radius: var(--bs-border-radius);
+}
+
+/* ===================================================================================
+   Desktop shell additions (FR-37).
+
+   meu.css carries the theme and the two layouts. These are the few pieces this
+   application needs that a generic kit cannot know about: the sidebar brand block, the
+   notification badge, the identity chip, and the logout form styled to match a nav link.
+
+   Logical properties only, as the rest of this stylesheet does — a test asserts that no
+   physical left/right property appears here, because one would break the Arabic layout.
+   =================================================================================== */
+
+.meu-app .meu-sidebar-brand{
+  display:grid; gap:.55rem; justify-items:center; text-align:center;
+  text-decoration:none; color:inherit; padding-block-end:.25rem;
+}
+.meu-app .meu-sidebar-title{ font-weight:700; font-size:1.02rem; line-height:1.4; color:var(--meu-ink); }
+.meu-app .meu-sidebar-brand:hover .meu-sidebar-title{ color:var(--meu-primary); }
+
+/* The logout button is a POST, so it is a <button> inside a <form>. These rules make it
+   read as the last nav row rather than as a stray control. */
+.meu-app .meu-logout-form{ margin:0; }
+.meu-app .meu-logout-form button{
+  display:flex; gap:.85rem; align-items:center; inline-size:100%;
+  padding:.8rem 1rem; border:0; border-radius:1rem; background:none;
+  font:inherit; font-weight:400; color:var(--meu-muted); text-align:start; cursor:pointer;
+}
+.meu-app .meu-logout-form button:hover{ background:var(--meu-blush); color:var(--meu-primary); }
+
+/* The unread count sits on the bell. It is positioned with inset-inline-end so it moves to
+   the other corner in Arabic without a second rule. */
+.meu-app .meu-bell{ position:relative; }
+.meu-app .meu-bell-dot{
+  position:absolute; inset-block-start:-2px; inset-inline-end:-2px;
+  min-inline-size:1.25rem; padding:0 .3rem; border-radius:999px;
+  background:var(--meu-primary); color:#fff;
+  font-size:.72rem; font-weight:700; line-height:1.25rem; text-align:center;
+}
+.meu-app .meu-identity{ gap:.75rem; }
+.meu-app .meu-grad{ display:inline-flex; align-items:center; gap:.4rem; font-size:.9rem; }
+.meu-app .meu-topbar-sep{ inline-size:1px; block-size:1.6rem; background:var(--meu-line); }
+.meu-app .meu-user-chip{ padding:.35rem .6rem; border-radius:1rem; }
+.meu-app .meu-user-chip:hover{ background:var(--meu-blush); }
+.meu-app .meu-user-chip .meu-row-body{ display:grid; line-height:1.3; }
+.meu-app .meu-user-chip strong{ font-size:.94rem; }
+.meu-app .meu-role{ font-size:.8rem; }
+.meu-app .meu-auth-swap{ font-weight:700; text-decoration:none; }
+.meu-app .meu-auth-flash{ max-inline-size:76rem; margin-inline:auto; margin-block-end:1rem; }
+.meu-app .meu-auth-footer{
+  display:flex; align-items:center; justify-content:center; gap:.5rem;
+  padding-block:1.5rem 2.25rem; color:var(--meu-muted); font-size:.9rem;
+}
+
+/* The password reveal sits inside the field, so the field must not clip it. */
+.meu-app .meu-field .meu-reveal{ flex:none; }
+
+/* Cards in the report grid. The kit styles meu-panel; these are the parts specific to a
+   report: the status badge row, the meta lines and the details link. */
+.meu-app .meu-card{ display:grid; gap:.85rem; align-content:start; }
+.meu-app .meu-card-head{ display:flex; align-items:center; gap:.8rem; }
+.meu-app .meu-card-head .meu-row-body{ display:grid; gap:.2rem; }
+.meu-app .meu-card-title{ font-weight:700; font-size:1.02rem; line-height:1.4; overflow-wrap:anywhere; }
+.meu-app .meu-card-meta{ display:flex; align-items:center; gap:.45rem; color:var(--meu-muted); font-size:.88rem; }
+.meu-app .meu-card-meta .meu-icon{ width:1.1em; height:1.1em; flex:none; }
+.meu-app .meu-card-foot{
+  display:flex; align-items:center; justify-content:space-between; gap:.75rem;
+  border-block-start:1px solid var(--meu-line); padding-block-start:.75rem;
+}
+.meu-app .meu-card-link{ display:inline-flex; align-items:center; gap:.3rem; font-weight:700; text-decoration:none; }
+
+/* A page heading block: title, lead, and the actions that belong to the page. */
+.meu-app .meu-page-head{
+  display:flex; align-items:flex-start; justify-content:space-between;
+  gap:1rem; flex-wrap:wrap; margin-block-end:1.5rem;
+}
+.meu-app .meu-page-head .meu-muted{ margin-block-start:.3rem; }
+.meu-app .meu-section-head{
+  display:flex; align-items:center; justify-content:space-between;
+  gap:1rem; flex-wrap:wrap; margin-block-end:1rem;
+}
+.meu-app .meu-section-head h2{ font-size:1.25rem; font-weight:700; margin:0; }
+
+/* The auth panels: the kicker row, the lead paragraph and the next-step line. */
+.meu-app .meu-auth-kicker{
+  display:flex; align-items:center; gap:.7rem; margin:0;
+  font-size:.82rem; font-weight:700; letter-spacing:.09em; text-transform:uppercase;
+  color:var(--meu-primary);
+}
+.meu-app .meu-auth-kicker:lang(ar){ letter-spacing:normal; text-transform:none; font-size:.95rem; }
+.meu-app .meu-tile--sm{ width:2.4rem; height:2.4rem; border-radius:.8rem; }
+.meu-app .meu-auth-lead{ margin:0; font-size:1.02rem; max-inline-size:28rem; }
+.meu-app .meu-next-step{ display:flex; align-items:flex-start; gap:.55rem; }
+.meu-app .meu-next-step .meu-icon{ margin-block-start:.15rem; flex:none; }
+
+/* Dashboard: the search bar, the section spacing and the counter row. */
+.meu-app .meu-dash-search{ margin-block-end:2rem; }
+.meu-app .meu-dash-section + .meu-dash-section{ margin-block-start:2.25rem; }
+.meu-app .meu-counters{ grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr)); }
+.meu-app .meu-counter{ display:flex; align-items:center; gap:.9rem; text-decoration:none; color:inherit; }
+.meu-app .meu-counter:hover{ border-color:var(--meu-primary); }
+.meu-app .meu-counter .meu-row-body{ display:grid; }
+.meu-app .meu-counter-value{ font-size:1.65rem; line-height:1.2; font-weight:700; }
+
+/* The error page (403 / 404 / anything else). It is the one view that renders in BOTH shells —
+   the signed-in workspace and the signed-out auth wrapper — and neither gives it a width, so
+   it centres itself rather than stretching a card across a 1920px desktop. */
+.meu-app .meu-error-page{ display:grid; place-items:center; padding-block:clamp(1rem,6vh,4rem); }
+.meu-app .meu-error-card{
+  inline-size:100%; max-inline-size:34rem; justify-items:center; text-align:center;
+  padding:clamp(1.5rem,3vw,2.5rem);
+}
+
+/* ===================================================================================
+   ADMINISTRATOR SCREENS — desktop restyle (admin_dashboard, admin_users, admin_reports).
+
+   Four small pieces the kit cannot know about: a panel that is itself a link to an
+   administration area, a submit button at the size of a table row, the stored database
+   value shown beside the neutral access level, and table headings that stay on one line.
+
+   Logical properties only, as the rest of this stylesheet does.
+   =================================================================================== */
+
+/* An administration area. meu-row already removes the underline and inherits the text
+   colour; this adds the stacked body and the hover affordance the dashboard counters have. */
+.meu-app .meu-admin-link{ gap:.9rem; }
+.meu-app .meu-admin-link .meu-row-body{ display:grid; gap:.15rem; }
+.meu-app .meu-admin-link:hover{ border-color:var(--meu-primary); }
+.meu-app .meu-admin-link .meu-card-title{ color:var(--meu-ink); }
+.meu-app .meu-admin-link:hover .meu-card-title{ color:var(--meu-primary); }
+
+/* Guidance sitting above a table leaves the same gap a page heading does. */
+.meu-app .meu-admin-note{ margin-block-end:1.25rem; }
+
+/* A row action is a real submit button, sized for a table row rather than for a page.
+   The doubled class is deliberate: meu.css is loaded AFTER this file, so a single-class
+   modifier would lose to .meu-button on source order at equal specificity. */
+.meu-app .meu-row-actions{ display:flex; flex-wrap:wrap; gap:.4rem; margin:0; }
+.meu-app .meu-button.meu-button--sm{
+  min-height:2.4rem; min-width:0; padding:.35rem .8rem;
+  font-size:.85rem; border-radius:.9rem;
+}
+.meu-app .meu-button.meu-button--sm .meu-icon{ width:1.15em; height:1.15em; }
+
+/* The stored role value is a database string, not prose in either language: monospaced,
+   quieter than the neutral label beside it, and the view marks its direction. */
+.meu-app .meu-value-raw{
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:.82rem; color:var(--meu-muted);
+}
+
+/* A wide table scrolls inside meu-table-wrap. Headings do not wrap, so a two-word column
+   name cannot stack into two lines and make every row taller. */
+.meu-app .meu-table-wrap th{ white-space:nowrap; }
+
+/* ===================================================================================
+   CAMPUS SECURITY SCREENS — desktop restyle (security_dashboard, security_case,
+   security_history).
+
+   The officer's screens are the one place in the project that is read standing up at a
+   desk with somebody waiting, so they are built out of the kit's own components and these
+   few pieces it cannot know about: a case reference, a label/value fact list, a panel
+   heading, the append-only custody trail, and the filter row on the history page.
+
+   The doubled class on some selectors is deliberate, for the reason the administrator
+   block above gives: meu.css is loaded AFTER this file, so a single-class rule would lose
+   to the component it is meant to adjust on source order at equal specificity.
+
+   Logical properties only, as the rest of this stylesheet does.
+   =================================================================================== */
+
+/* A case reference (MEU-LF-2026-000123). It reads the same in both languages, so it never
+   takes the page direction, and it must not break across lines in a table cell. Bootstrap
+   colours bare <code> pink; here the surrounding text colour is the right one. */
+.meu-app .meu-ref{
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:.95em; color:inherit; white-space:nowrap;
+  direction:ltr; unicode-bidi:isolate;
+}
+
+/* A panel heading: the icon tile, then the heading, then the panel's content. */
+.meu-app .meu-panel-head{ display:flex; align-items:center; gap:.8rem; margin-block-end:.9rem; }
+.meu-app .meu-panel-head h2{
+  margin:0; font-size:1.05rem; font-weight:700; line-height:1.45; overflow-wrap:anywhere;
+}
+/* The small tile only ever lost to .meu-tile on source order, never on specificity. */
+.meu-app .meu-tile.meu-tile--sm{ width:2.4rem; height:2.4rem; border-radius:.8rem; }
+
+/* The case page: the item and its one available action beside the append-only trail.
+   align-content keeps the shorter column's panels at the top instead of stretching them
+   down the page, which is what a grid does to auto-sized rows by default. */
+.meu-app .meu-case-grid{
+  display:grid; gap:1.25rem; align-items:start;
+  grid-template-columns:minmax(0,7fr) minmax(0,5fr);
+}
+.meu-app .meu-case-grid > .meu-stack{ align-content:start; }
+@media(max-width:74rem){
+  .meu-app .meu-case-grid{ grid-template-columns:minmax(0,1fr); }
+}
+
+/* The case facts, as a real <dl>: the label beside the value, each label with its icon.
+   One column in a narrow window, where two would leave nothing for the value. */
+.meu-app .meu-facts{
+  display:grid; grid-template-columns:minmax(9rem,auto) minmax(0,1fr);
+  gap:.5rem 1.1rem; margin:0;
+}
+.meu-app .meu-facts dt{
+  display:flex; align-items:center; gap:.45rem;
+  color:var(--meu-muted); font-weight:400;
+}
+.meu-app .meu-facts dt .meu-icon{ width:1.1em; height:1.1em; }
+.meu-app .meu-facts dd{ margin:0; overflow-wrap:anywhere; }
+@media(max-width:56rem){
+  .meu-app .meu-facts{ grid-template-columns:minmax(0,1fr); gap:.2rem; }
+  .meu-app .meu-facts dd{ margin-block-end:.55rem; }
+}
+
+/* The custody trail. An <ol> because the order is the record; no marker, because each
+   entry carries its own icon, time and officer. There is no control on an entry: nothing
+   in the application can edit or delete one. */
+.meu-app .meu-trail{ display:grid; gap:1rem; margin:0; padding:0; list-style:none; }
+.meu-app .meu-trail > li{ display:flex; align-items:flex-start; gap:.8rem; }
+.meu-app .meu-trail .meu-row-body{ display:grid; gap:.2rem; }
+
+/* The history filter row: the fields share the width, the buttons keep theirs, and they
+   line up with the bottom of the fields rather than with their middle. */
+.meu-app .meu-toolbar.meu-filters{ align-items:flex-end; }
+.meu-app .meu-filters > div{ flex:1 1 12rem; min-inline-size:0; }
+.meu-app .meu-filters > .meu-tools{ flex:0 0 auto; }
+
+/* Six counters across a wide desk screen; the shared counter row is sized for four. */
+.meu-app .meu-grid.meu-sec-counters{
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,11.5rem),1fr));
+}
+
+/* The kit styles inputs and selects; a textarea needs the same skin without the flex row
+   that would otherwise collapse it to one line's height. */
+.meu-app textarea.meu-input{
+  display:block; min-block-size:5.5rem; padding:.7rem .95rem; line-height:1.6;
+  resize:vertical;
+}
+
+/* ============================================================================
+   Desktop kit — the conversation, handover, matches and notification pages.
+
+   Every selector is scoped with .meu-app for two reasons: it raises the
+   specificity above this file's older .chat-* rules, which must keep their
+   class names because app.js and the right-to-left alignment both hang off
+   them; and it stays out of the way of meu.css, which loads AFTER this file
+   and would otherwise win every tie. Logical properties only, as everywhere
+   else here — a physical left/right fails the i18n suite and, worse, would be
+   wrong in exactly one of the two languages.
+   ========================================================================= */
+
+/* A third badge tone. meu.css ships "good" and "wait"; a rejected claim and an
+   expired handover window need a refused tone. The status WORD is printed
+   inside every badge, so the colour never carries the meaning on its own. */
+.meu-app .meu-badge.meu-bad{ background:#fbe9e7; color:#8c101c; }
+
+/* A destructive action — raising a dispute, reporting a message. Same geometry
+   as meu-button so it lines up in a meu-tools row; an outline rather than a
+   fill, because it is never the page's primary action. */
+.meu-app .meu-button.meu-button--danger{ background:#fff9; color:#8c101c; border-color:#c2706e; }
+.meu-app .meu-button.meu-button--danger:hover{ background:#8c101c; border-color:#8c101c; color:#fff; }
+
+/* Guidance tones. The base meu-note is already the alert (maroon); these are
+   the three calmer ones a workflow page needs. */
+.meu-app .meu-note.meu-note--good{ border-color:#10634d33; background:#eef8f3cc; }
+.meu-app .meu-note.meu-note--good > .meu-icon{ color:var(--meu-good); }
+.meu-app .meu-note.meu-note--wait{ border-color:#76450533; background:#fff8ebcc; }
+.meu-app .meu-note.meu-note--wait > .meu-icon{ color:var(--meu-wait); }
+.meu-app .meu-note.meu-note--plain{ border-color:var(--meu-line); background:#ffffffa8; }
+.meu-app .meu-note.meu-note--plain > .meu-icon{ color:var(--meu-muted); }
+
+/* A panel's own heading: the same weight as a section heading, but it sits in a
+   meu-row beside a badge rather than spanning the page. */
+.meu-app .meu-panel-title{
+  flex:1; min-inline-size:0; margin:0; font-size:1.05rem; font-weight:700; line-height:1.4;
+}
+
+/* Label-and-value rows. Two columns on a desk screen, one when the window is
+   narrow, so "Found at" and "Collection point" never run together. */
+.meu-app .meu-defs{
+  display:grid; grid-template-columns:minmax(0,auto) minmax(0,1fr);
+  gap:.45rem 1rem; margin:0; font-size:.94rem;
+}
+.meu-app .meu-defs dt{ color:var(--meu-muted); font-weight:400; }
+.meu-app .meu-defs dd{ margin:0; font-weight:700; overflow-wrap:anywhere; }
+@media(max-width:40rem){
+  .meu-app .meu-defs{ grid-template-columns:minmax(0,1fr); gap:.1rem; }
+  .meu-app .meu-defs dd{ margin-block-end:.55rem; }
+}
+
+/* The handover progress list. The marker is a fixed round tile so the six
+   labels line up whatever their length in either language. */
+.meu-app .meu-timeline{ display:grid; margin:0; padding:0; list-style:none; }
+.meu-app .meu-step{ display:flex; align-items:flex-start; gap:.8rem; padding-block:.5rem; }
+.meu-app .meu-step-mark{
+  display:grid; place-items:center; inline-size:2rem; block-size:2rem; flex:none;
+  border-radius:999px; background:var(--meu-paper); color:var(--meu-muted);
+  box-shadow:inset 0 0 0 1px var(--meu-line);
+}
+.meu-app .meu-step-mark .meu-icon{ inline-size:1.05rem; block-size:1.05rem; }
+.meu-app .meu-step-done .meu-step-mark{ background:var(--meu-good-bg); color:var(--meu-good); box-shadow:none; }
+.meu-app .meu-step-here .meu-step-mark{ background:var(--meu-primary); color:#fff; box-shadow:none; }
+.meu-app .meu-step .meu-row-body{ display:grid; gap:.15rem; padding-block-start:.2rem; }
+.meu-app .meu-step-here .meu-step-text{ font-weight:700; }
+.meu-app .meu-step-todo .meu-step-text{ color:var(--meu-muted); }
+.meu-app .meu-step-actor{ font-size:.86rem; }
+.meu-app .meu-handover-stage, .meu-app .meu-handover-notices{ margin-block-start:1rem; }
+
+/* Notifications: a panel per row, the unread ones heavier and outlined. */
+.meu-app .meu-notice .meu-row-body{ display:grid; gap:.3rem; }
+.meu-app .meu-notice-text{ overflow-wrap:anywhere; }
+.meu-app .meu-notice--new .meu-notice-text{ font-weight:700; }
+.meu-app .meu-panel.meu-notice--new{ border-color:#911a1c40; }
+.meu-app a.meu-notice:hover{ border-color:var(--meu-primary); }
+
+/* The conversation, re-dressed onto the class names it already had. */
+.meu-app .chat-log{
+  block-size:clamp(20rem,48vh,32rem); overflow-y:auto;
+  background:var(--meu-surface); border:1px solid var(--meu-edge);
+  border-radius:var(--meu-radius); padding:1.1rem; box-shadow:0 4px 14px #37242b05;
+}
+.meu-app .chat-msg{ max-inline-size:min(82%,46rem); margin-block-end:1rem; }
+.meu-app .chat-sender{ font-size:.78rem; font-weight:700; color:var(--meu-muted); }
+.meu-app .bubble{
+  padding:.6rem .95rem; border-radius:1.1rem; overflow-wrap:anywhere;
+  background:#fff; border:1px solid var(--meu-edge); box-shadow:0 0 0 1px var(--meu-line);
+  color:var(--meu-ink);
+}
+.meu-app .msg-me .bubble{
+  background:var(--meu-primary); border-color:var(--meu-primary); box-shadow:none; color:#fff;
+}
+.meu-app .chat-time{
+  display:flex; align-items:center; gap:.45rem; flex-wrap:wrap;
+  font-size:.76rem; color:var(--meu-muted);
+}
+.meu-app .chat-time .meu-icon{ inline-size:1em; block-size:1em; }
+/* flex-end, not a physical edge: it follows the page direction by itself. */
+.meu-app .msg-me .chat-time{ justify-content:flex-end; }
+.meu-app .clf-chat-img, .meu-app .clf-preview-img{ border-radius:1rem; }
+.meu-app .chat-empty{ margin:0; padding-block:3rem; text-align:center; color:var(--meu-muted); }
+.meu-app .meu-chat-safety{ margin-block-end:1rem; }
+.meu-app .meu-chat-safety > div{ display:grid; gap:.7rem; justify-items:start; }
+.meu-app .meu-chat-unread{ display:flex; align-items:center; gap:.5rem; margin-block:0 .6rem; font-size:.9rem; }
+.meu-app .meu-chat-form{ margin-block-start:1rem; }
+.meu-app .meu-chat-form .meu-toolbar{ align-items:center; }
+.meu-app .meu-chat-preview{ display:grid; gap:.5rem; justify-items:start; margin-block-start:.75rem; }
+
+/* The two disclosure forms: report a message, raise a dispute. Both stack their
+   label, box and button so the button never ends up beside the textarea. */
+.meu-app .meu-abuse-form, .meu-app .meu-dispute{
+  display:grid; gap:.5rem; justify-items:start; margin-block-start:.5rem;
+}
+.meu-app .meu-abuse-form textarea, .meu-app .meu-dispute textarea{ inline-size:100%; }
+.meu-app .meu-dispute{ justify-items:stretch; }
+.meu-app .meu-dispute .meu-button{ justify-self:start; }
+
+/* The "report suspicious" disclosure is a <summary>, so meu.css's link rule does not
+   reach it. Without the offset the underline crosses the Arabic baseline and reads as a
+   strikethrough. */
+.meu-app .clf-link-sm{ text-underline-offset:.25em; }
+
+/* ===================================================================================
+   MY ACCOUNT (FR-38) — views/account.php
+
+   Two columns of panels: what the account IS, beside what has HAPPENED to it. The split
+   is 7fr/5fr rather than even, because the forms in the first column need room for a
+   label and a field while the second column is a list of short lines.
+
+   align-items:start keeps each column's panels at their natural height; without it a grid
+   stretches the shorter column's last panel down to match the taller one, which puts a
+   half-empty box at the bottom of the page.
+   =================================================================================== */
+.meu-app .meu-account-grid{
+  display:grid; gap:1.25rem; align-items:start;
+  grid-template-columns:minmax(0,7fr) minmax(0,5fr);
+}
+/* One column once the window is too narrow for two readable ones. This is a RESIZED
+   desktop window, not a phone layout: the same panels in the same order, stacked. */
+@media(max-width:68rem){
+  .meu-app .meu-account-grid{ grid-template-columns:minmax(0,1fr); }
+}
+
+/* A counter row is a link to the page it counts, so it gets the panel's own hover
+   treatment and a visible focus ring rather than looking like static text. */
+.meu-app .meu-account-counter{
+  gap:.8rem; padding:.7rem .85rem; border-radius:.9rem;
+  border:1px solid var(--meu-line); color:inherit; text-decoration:none;
+  transition:border-color .15s ease, background-color .15s ease;
+}
+.meu-app .meu-account-counter:hover{
+  border-color:var(--meu-primary); background:var(--meu-blush);
+}
+.meu-app .meu-account-counter .meu-counter-value{ font-size:1.25rem; line-height:1.2; }
+/* The chevron sits at the end of the row — inline-start/end, so it mirrors in Arabic
+   without a second rule. */
+.meu-app .meu-account-counter > .meu-icon:last-child{
+  margin-inline-start:auto; color:var(--meu-muted); flex:none;
+}
+
+/* A help line that carries an icon beside its sentence. Aligning on the first line rather
+   than the middle keeps the icon beside the first WORD when the sentence wraps to three
+   lines, which all of these do at 1366px.
+
+   Selected by its own class rather than by being a child of .meu-panel. The first version
+   was `.meu-panel > .meu-help`, which silently skipped the one line that sits inside the
+   password <form> — so three of the four lines had the gap and the fourth ran its icon into
+   the word. A screenshot caught it; nothing else would have, since the markup was identical
+   and only the ancestor differed. */
+.meu-app .meu-help--icon{
+  display:flex; align-items:flex-start; gap:.45rem; margin-block:.75rem 0;
+}
+.meu-app .meu-help--icon .meu-icon{ flex:none; margin-block-start:.15rem; }

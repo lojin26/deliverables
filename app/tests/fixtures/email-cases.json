@@ -1,0 +1,212 @@
+{
+  "purpose": "Offline signup validation cases. These are illustrative strings only. Never send messages to these addresses. A true result means the address passes the syntax and domain rule. Ownership verification and role permissions are separate.",
+  "root": "meu.edu.jo",
+  "allowBaseDomain": true,
+  "allowAnyValidSubdomain": true,
+  "cases": [
+    {
+      "id": 1,
+      "input": "person@meu.edu.jo",
+      "accepted": true,
+      "reason": "Existing base domain"
+    },
+    {
+      "id": 2,
+      "input": "person@students.meu.edu.jo",
+      "accepted": true,
+      "reason": "Single subdomain"
+    },
+    {
+      "id": 3,
+      "input": "person@staff.meu.edu.jo",
+      "accepted": true,
+      "reason": "Different subdomain, same permissions"
+    },
+    {
+      "id": 4,
+      "input": "person@dept.faculty.meu.edu.jo",
+      "accepted": true,
+      "reason": "Multiple levels"
+    },
+    {
+      "id": 5,
+      "input": "person@north.it.lab.meu.edu.jo",
+      "accepted": true,
+      "reason": "Additional levels"
+    },
+    {
+      "id": 6,
+      "input": "person@new-branch7.meu.edu.jo",
+      "accepted": true,
+      "reason": "New label outside any fixed list"
+    },
+    {
+      "id": 7,
+      "input": "person@123.meu.edu.jo",
+      "accepted": true,
+      "reason": "Numeric label"
+    },
+    {
+      "id": 8,
+      "input": "person+test@lab.meu.edu.jo",
+      "accepted": true,
+      "reason": "Plus addressing"
+    },
+    {
+      "id": 9,
+      "input": "person@Dept.MEU.EDU.JO",
+      "accepted": true,
+      "reason": "Mixed-case domain"
+    },
+    {
+      "id": 10,
+      "input": "  person@meu.edu.jo  ",
+      "accepted": true,
+      "reason": "Surrounding ordinary spaces"
+    },
+    {
+      "id": 11,
+      "input": "person@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.meu.edu.jo",
+      "accepted": true,
+      "reason": "63-character domain label"
+    },
+    {
+      "id": 12,
+      "input": "person@example.org",
+      "accepted": false,
+      "reason": "External domain"
+    },
+    {
+      "id": 13,
+      "input": "person@notmeu.edu.jo",
+      "accepted": false,
+      "reason": "Missing dot boundary"
+    },
+    {
+      "id": 14,
+      "input": "person@my-meu.edu.jo",
+      "accepted": false,
+      "reason": "Look-alike parent"
+    },
+    {
+      "id": 15,
+      "input": "person@meu.edu.jo.example.org",
+      "accepted": false,
+      "reason": "Unrelated suffix"
+    },
+    {
+      "id": 16,
+      "input": "person@students.meu.edu.jo.example.org",
+      "accepted": false,
+      "reason": "Nested unrelated suffix"
+    },
+    {
+      "id": 17,
+      "input": "person@.meu.edu.jo",
+      "accepted": false,
+      "reason": "Empty first label"
+    },
+    {
+      "id": 18,
+      "input": "person@dept..meu.edu.jo",
+      "accepted": false,
+      "reason": "Empty middle label"
+    },
+    {
+      "id": 19,
+      "input": "person@dept.meu.edu.jo.",
+      "accepted": false,
+      "reason": "Trailing dot"
+    },
+    {
+      "id": 20,
+      "input": "person@-lab.meu.edu.jo",
+      "accepted": false,
+      "reason": "Leading hyphen"
+    },
+    {
+      "id": 21,
+      "input": "person@lab-.meu.edu.jo",
+      "accepted": false,
+      "reason": "Trailing hyphen"
+    },
+    {
+      "id": 22,
+      "input": "person@team_lab.meu.edu.jo",
+      "accepted": false,
+      "reason": "Underscore in domain"
+    },
+    {
+      "id": 23,
+      "input": "person@*.meu.edu.jo",
+      "accepted": false,
+      "reason": "Wildcard character typed literally"
+    },
+    {
+      "id": 24,
+      "input": "person@bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.meu.edu.jo",
+      "accepted": false,
+      "reason": "64-character domain label"
+    },
+    {
+      "id": 25,
+      "input": "person@@meu.edu.jo",
+      "accepted": false,
+      "reason": "More than one @"
+    },
+    {
+      "id": 26,
+      "input": "@meu.edu.jo",
+      "accepted": false,
+      "reason": "Missing local part"
+    },
+    {
+      "id": 27,
+      "input": "person.meu.edu.jo",
+      "accepted": false,
+      "reason": "Missing @"
+    },
+    {
+      "id": 28,
+      "input": "test name@meu.edu.jo",
+      "accepted": false,
+      "reason": "Space inside address"
+    },
+    {
+      "id": 29,
+      "input": "person@some meu.edu.jo",
+      "accepted": false,
+      "reason": "Space inside domain"
+    },
+    {
+      "id": 30,
+      "input": "person@meu.edu.jo\r\n",
+      "accepted": false,
+      "reason": "Control characters even at the end"
+    },
+    {
+      "id": 31,
+      "input": "person@meu.edu.jo\u0000",
+      "accepted": false,
+      "reason": "Null byte"
+    },
+    {
+      "id": 32,
+      "input": "",
+      "accepted": false,
+      "reason": "Empty input"
+    },
+    {
+      "id": 33,
+      "input": "person@meu．edu.jo",
+      "accepted": false,
+      "reason": "Non-ASCII separator"
+    },
+    {
+      "id": 34,
+      "input": "person@meu.edu.jo,other@meu.edu.jo",
+      "accepted": false,
+      "reason": "Multiple addresses"
+    }
+  ]
+}

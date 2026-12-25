@@ -1,0 +1,2 @@
+# Deny all direct web access — images are streamed by the authorizing PHP endpoint only.
+Require all denied

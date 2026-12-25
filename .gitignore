@@ -1,0 +1,25 @@
+# Local settings and generated data: never commit these.
+# app/.gitignore, app/data/.gitignore and app/uploads/.gitignore already say so;
+# the rules are repeated here so that they still hold if those files are moved.
+app/.env
+app/data/*
+!app/data/.gitignore
+app/uploads/*
+!app/uploads/.gitignore
+!app/uploads/.htaccess
+
+# Operating-system and editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.swp
+
+# Local tool settings
+.claude/
+
+# Kept on this computer only, not published
+phase1-design/
+phase3-verification/
+report-chapters/

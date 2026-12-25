@@ -1,0 +1,6 @@
+/.env
+/data/*.sqlite
+/uploads/*
+!/uploads/.gitignore
+!/uploads/.htaccess
+/vendor/

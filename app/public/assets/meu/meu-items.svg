@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 248" fill="none">
+  <title>Backpack, book, watch and keys</title>
+  <ellipse cx="229" cy="218" rx="207" ry="13" fill="#794044" opacity=".09"/>
+  <circle cx="223" cy="123" r="113" fill="#ffffff" opacity=".47"/>
+  <g stroke="#A35053" stroke-width="1.6" stroke-linecap="round">
+    <path d="M161 30C103 2 36 44 36 95C36 145 83 146 84 123C86 99 43 121 51 158M302 45C364 31 404 67 411 112C414 130 406 142 394 143" stroke-dasharray="4 6" opacity=".68"/>
+    <path d="M99 20v16m-8-8h16M426 40v13m-6.5-6.5h13M18 123v12m-6-6h12"/>
+    <circle cx="86" cy="89" r="4"/><circle cx="358" cy="19" r="3"/>
+  </g>
+  <g stroke="#6B202A" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M199 40C194 4 251 4 251 40" stroke-width="11"/>
+    <path d="M198 40C192 9 247 8 250 40" stroke="#C06B6B" stroke-width="3.5"/>
+    <path d="M140 99Q133 44 202 36Q268 27 298 63Q313 81 317 136L325 185Q327 214 304 215L141 215Q121 206 126 182Z" fill="#78202A"/>
+    <path d="M257 61Q286 61 294 106L306 196" stroke="#D27676" stroke-width="2"/>
+    <path d="M130 125L134 98Q139 39 208 37Q278 39 282 99L296 192Q302 219 271 219L142 219Q111 219 118 184Z" fill="#9A2128"/>
+    <path d="M139 119L142 97Q145 50 207 49Q260 48 270 96" stroke="#CE6768" stroke-width="2.5"/>
+    <path d="M129 135L135 104Q142 64 199 62Q266 60 273 107L282 159" stroke="#5C1A25" stroke-width="4"/>
+    <path d="M255 79L249 92L254 95L262 82Z" fill="#FFDEB2"/>
+    <path d="M275 164L315 156L321 195L289 199Z" fill="#B04A4E"/>
+    <rect x="141" y="125" width="132" height="82" rx="20" fill="#BC4548"/>
+    <path d="M143 148H270" stroke="#7B1926" stroke-width="4"/>
+    <path d="M156 148L157 164L164 164L163 148Z" fill="#FFE3B3"/>
+    <rect x="190" y="85" width="34" height="24" rx="6" fill="#F9D8B2"/>
+    <path d="M201 91v12m11-12v12" stroke="#94473B"/>
+    <path d="M157 198L254 198" stroke="#D97070" stroke-width="1.6"/>
+  </g>
+  <g stroke="#51404C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M31 194H147L172 210L148 222H30Q14 221 14 207Q14 194 31 194Z" fill="#4F4D61"/>
+    <path d="M35 199H157V217H34Q24 217 24 208Q24 199 35 199Z" fill="#FEF8EF"/>
+    <path d="M45 205H147M45 210H134" stroke="#DDD1C9" stroke-width="1.6"/>
+    <path d="M66 163L172 181L170 201L59 185Q48 181 51 172Q53 161 66 163Z" fill="#E7B582"/>
+    <path d="M69 167L172 184L170 197L66 181Q59 180 60 173Q61 166 69 167Z" fill="#FFFBF9"/>
+    <path d="M101 173L116 175L112 197L105 188L98 194Z" fill="#A3313D" stroke-width="1.5"/>
+  </g>
+  <g transform="translate(319 174) rotate(22)" stroke="#454251" stroke-linejoin="round" stroke-width="2.5" stroke-linecap="round">
+    <rect x="-18" y="-65" width="36" height="115" rx="11" fill="#EBC6AE"/>
+    <path d="M-6 -55H6M-6 38H6" stroke="#A87969"/>
+    <rect x="-34" y="-43" width="68" height="74" rx="18" fill="#515163"/>
+    <path d="M35 -20H38V-9H35" fill="#E9DFDD"/>
+    <rect x="-26" y="-35" width="52" height="58" rx="13" fill="#FFF7EE"/>
+    <circle cy="-6" r="18" stroke="#CC8A86" stroke-width="2.8" stroke-dasharray="3 6"/>
+    <path d="M0 -19V-6L10 -2" stroke-width="3"/>
+  </g>
+  <g stroke="#66442E" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" transform="translate(412 174) rotate(36)">
+    <path d="M-8 10H7V59H-11V51H-4V44H-11V35H-5V26H-8Z" fill="#FAC17D"/>
+    <circle r="18" fill="#FED199"/>
+    <circle cy="-4" r="6.5" fill="#F7EEE8"/>
+    <path d="M3 -6C-7 -26 8 -50 25 -37C37 -28 30 -15 20 -14" stroke="#777481" stroke-width="4"/>
+  </g>
+  <g transform="translate(360 58)" stroke="#911A1C" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+    <circle r="28" fill="#FFF" stroke="#F7F5F5"/>
+    <path d="M0 16C-16 1-12-13 0-13C12-13 16 1 0 16Z" fill="#F6DDDC"/>
+    <circle cy="-2" r="4"/>
+  </g>
+</svg>
